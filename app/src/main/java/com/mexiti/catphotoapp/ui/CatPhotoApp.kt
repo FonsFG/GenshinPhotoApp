@@ -13,13 +13,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mexiti.catphotoapp.R
 import com.mexiti.catphotoapp.ui.screens.HomeScreen
+import com.mexiti.catphotoapp.viewmodel.GenshinViewModel
 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CatApp(){
+fun GenshinApp(){
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -27,7 +29,8 @@ fun CatApp(){
     ) {
         Surface(
             modifier = Modifier.fillMaxSize()) {
-            HomeScreen(catUiState = stringResource(id = R.string.placeholder_result), contentPadding = it)
+            val genshinViewModel: GenshinViewModel=viewModel()
+            HomeScreen(genshinUiState = genshinViewModel.genshinUistate , contentPadding = it)
 
         }
 
